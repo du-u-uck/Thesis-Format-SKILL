@@ -404,11 +404,12 @@ def build_styles(doc):
     set_style_rpr(st, fonts_xml(FONT_HEI) + sz_xml(SIZE_2HAO))
 
     # ---------- 题注（图题在图下、表题在表上，均居中） ----------
+    # 中文用楷体，数字与英文用 Times New Roman
     cap = _builtin(doc, "Caption")
     cap.quick_style = True
     set_style_ppr(cap, _ppr(align="center", line=360, before=60, after=60)
                   + '<w:autoSpaceDE w:val="0"/><w:autoSpaceDN w:val="0"/>')
-    set_style_rpr(cap, fonts_xml(FONT_HEI) + sz_xml(SIZE_5HAO))
+    set_style_rpr(cap, fonts_xml(FONT_KAI) + sz_xml(SIZE_5HAO))
 
     # ---------- 表格内文字 ----------
     st = _ensure_style(doc, STYLE_TABLE_TEXT, S, "Normal")
@@ -1190,6 +1191,7 @@ QUOTE_CHARS = set(CN_QUOTES) | set(CN_QUOTE_SINGLE)
 KAI_ZONE_STYLES = {
     STYLE_ABSTRACT, STYLE_ABSTRACT_EN, STYLE_KEYWORDS,
     STYLE_REF_ITEM, STYLE_REF_CATEGORY,
+    STYLE_CAPTION,          # 题注中文为楷体
 }
 
 
@@ -1701,7 +1703,7 @@ def verify_format(doc) -> List[str]:
         "Heading 1": (FONT_HEI, FONT_EN, SIZE_2HAO),
         "Heading 2": (FONT_SONG, FONT_EN, SIZE_5HAO),
         "Heading 3": (FONT_SONG, FONT_EN, SIZE_5HAO),
-        STYLE_CAPTION: (FONT_HEI, FONT_EN, SIZE_5HAO),
+        STYLE_CAPTION: (FONT_KAI, FONT_EN, SIZE_5HAO),
     }
     for name, (ea, asc, size) in expected.items():
         try:
